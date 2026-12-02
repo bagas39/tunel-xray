@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: "[your-service-name]"
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BRIDGE_UUID
+        sync: false
+      - key: CLIENT_UUID
+        sync: false
+      - key: WS_PATH
+        value: /ws
+      - key: REVERSE_DOMAIN
+        value: reverse.bridge.internal
+      - key: LOG_LEVEL
+        value: warning
